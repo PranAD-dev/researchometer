@@ -11,6 +11,7 @@ import { POPULAR_PAPERS, type SamplePaper } from "./lib/papers";
 interface LoadedPaper {
   title: string;
   body: string;
+  terms?: string[];
 }
 
 export default function App() {
@@ -41,7 +42,7 @@ export default function App() {
       enableDemo();
       setKeySet(true);
     }
-    setPaper({ title: p.title, body: p.body });
+    setPaper({ title: p.title, body: p.body, terms: p.terms });
   }
 
   return (
@@ -71,7 +72,12 @@ export default function App() {
       <main className="layout">
         <div className="reader-wrap">
           {paper ? (
-            <Reader title={paper.title} body={paper.body} onExplain={onExplain} />
+            <Reader
+              title={paper.title}
+              body={paper.body}
+              terms={paper.terms}
+              onExplain={onExplain}
+            />
           ) : (
             <div className="reader empty-reader">
               <h1>Start reading</h1>

@@ -4,6 +4,8 @@ export interface SamplePaper {
   authors: string;
   blurb: string;
   body: string;
+  /** Terms a reader is likely to look up — pre-highlighted and click-to-explain. */
+  terms: string[];
 }
 
 /**
@@ -17,6 +19,25 @@ export const POPULAR_PAPERS: SamplePaper[] = [
     title: "Attention Is All You Need",
     authors: "Vaswani et al. · 2017 · arXiv:1706.03762",
     blurb: "The Transformer — the most-cited paper of modern deep learning.",
+    terms: [
+      "scaled dot-product attention",
+      "multi-head attention",
+      "positional encoding",
+      "attention mechanism",
+      "layer normalization",
+      "residual connection",
+      "label smoothing",
+      "encoder-decoder",
+      "feed-forward",
+      "beam search",
+      "Transformer",
+      "recurrence",
+      "convolutions",
+      "softmax",
+      "perplexity",
+      "dropout",
+      "BLEU",
+    ],
     body: `Attention Is All You Need
 
 Abstract

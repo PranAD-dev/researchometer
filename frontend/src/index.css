@@ -131,8 +131,10 @@ button {
   border-radius: 8px;
   font-weight: 600;
   font-size: 14px;
+  transition: background 0.14s ease, transform 0.08s ease, box-shadow 0.14s ease;
 }
-.btn:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
+.btn:hover { background: var(--accent-ink); border-color: var(--accent-ink); box-shadow: 0 2px 10px rgba(12, 79, 75, 0.25); }
+.btn:active { transform: translateY(1px) scale(0.99); }
 .btn.ghost { background: transparent; color: var(--accent); }
 .btn.ghost:hover { background: rgba(20, 116, 111, 0.08); }
 .btn.subtle { background: transparent; color: #f3ede1; border-color: #4a443c; }
@@ -160,14 +162,68 @@ button {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: 0 12px 34px rgba(33, 30, 26, 0.18);
+  box-shadow: 0 16px 44px rgba(33, 30, 26, 0.22);
   padding: 16px 18px;
   font-size: 14px;
+  transform-origin: top left;
+  animation: popIn 0.18s cubic-bezier(0.2, 0.9, 0.25, 1);
 }
-.popover .term { font-family: var(--serif); font-size: 17px; font-weight: 700; margin-bottom: 8px; }
-.popover .body { line-height: 1.55; color: #2b2823; }
-.popover .meta { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
-.popover .close { position: absolute; top: 8px; right: 10px; border: none; background: none; color: var(--muted); font-size: 18px; line-height: 1; }
+.popover .term { font-family: var(--serif); font-size: 17px; font-weight: 700; margin-bottom: 8px; padding-right: 18px; }
+.popover .body { line-height: 1.6; color: #2b2823; min-height: 1.6em; }
+.popover .meta {
+  margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line);
+  display: flex; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--muted);
+  animation: fadeUp 0.25s ease both;
+}
+.popover .close {
+  position: absolute; top: 8px; right: 10px; border: none; background: none;
+  color: var(--muted); font-size: 18px; line-height: 1; border-radius: 6px; transition: background 0.12s;
+}
+.popover .close:hover { background: var(--line); }
+
+/* typewriter caret */
+.caret {
+  display: inline-block; width: 2px; height: 1em; margin-left: 1px;
+  background: var(--accent); vertical-align: text-bottom;
+  animation: caretBlink 0.9s step-end infinite;
+}
+
+/* loading skeleton */
+.skeleton { display: flex; flex-direction: column; gap: 8px; padding: 4px 0; }
+.skeleton-line {
+  height: 11px; border-radius: 6px;
+  background: linear-gradient(90deg, #efe9db 25%, #f7f2e7 37%, #efe9db 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+.skeleton-line.short { width: 55%; }
+
+/* highlighted key terms in the reader */
+.paper-body mark.term {
+  background: linear-gradient(transparent 58%, rgba(240, 180, 41, 0.5) 58%);
+  color: inherit;
+  cursor: pointer;
+  padding: 0 1px;
+  border-radius: 2px;
+  transition: background 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+.paper-body mark.term:hover {
+  background: rgba(240, 180, 41, 0.55);
+  box-shadow: 0 1px 0 rgba(180, 130, 20, 0.5);
+}
+.paper-body mark.term.pulse { animation: termPulse 0.45s ease; }
+
+.reader-legend {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12.5px; color: var(--muted);
+  padding: 8px 12px; margin-bottom: 20px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
+}
+.reader-legend .legend-mark {
+  width: 16px; height: 11px; border-radius: 3px; flex: none;
+  background: linear-gradient(transparent 55%, rgba(240, 180, 41, 0.6) 55%);
+  border: 1px solid rgba(180, 130, 20, 0.35);
+}
 
 .pill {
   display: inline-flex;
@@ -198,7 +254,10 @@ button {
   padding: 12px 14px;
   margin-bottom: 12px;
   background: var(--paper);
+  animation: fadeUp 0.35s ease both;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
+.cite-card:hover { border-color: #d7cdbc; box-shadow: 0 2px 10px rgba(33, 30, 26, 0.06); }
 .cite-card .title { font-family: var(--serif); font-weight: 600; font-size: 15px; margin-bottom: 4px; }
 .cite-card .raw { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.4; }
 .cite-card .summary { font-size: 13px; line-height: 1.55; }
@@ -240,4 +299,31 @@ button {
   position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
   background: var(--danger); color: #fff; padding: 10px 18px; border-radius: 8px;
   font-size: 13px; z-index: 200; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+/* --- Animations --- */
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.94) translateY(-6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes caretBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+@keyframes termPulse {
+  0% { box-shadow: 0 0 0 0 rgba(20, 116, 111, 0); }
+  35% { background: rgba(240, 180, 41, 0.8); box-shadow: 0 0 0 5px rgba(20, 116, 111, 0.16); }
+  100% { background: rgba(240, 180, 41, 0.5); box-shadow: 0 0 0 0 rgba(20, 116, 111, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
