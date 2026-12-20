@@ -35,5 +35,7 @@ def build_explanation_prompt(term: str, context: str, paper_title: str | None) -
 
 
 def build_summary_prompt(citation: str, fetched: str | None) -> str:
-    fetched_block = f"\n\nFETCHED ABSTRACT/METADATA:\n\"\"\"\n{fetched.strip()}\n\"\"\"" if fetched else ""
+    fetched_block = ""
+    if fetched:
+        fetched_block = f'\n\nFETCHED ABSTRACT/METADATA:\n"""\n{fetched.strip()}\n"""'
     return f"CITATION:\n{citation.strip()}{fetched_block}\n\nSummarize this reference."

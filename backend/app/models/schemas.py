@@ -2,19 +2,19 @@
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
 
-class Provider(str, Enum):
+class Provider(StrEnum):
     anthropic = "anthropic"
     openai = "openai"
     google = "google"
 
 
 # --- Papers -----------------------------------------------------------------
-class PaperSource(str, Enum):
+class PaperSource(StrEnum):
     arxiv = "arxiv"
     upload = "upload"
     text = "text"
@@ -63,7 +63,7 @@ class ExplanationResponse(BaseModel):
 
 
 # --- Citations --------------------------------------------------------------
-class CitationStatus(str, Enum):
+class CitationStatus(StrEnum):
     pending = "pending"
     fetching = "fetching"
     summarizing = "summarizing"
