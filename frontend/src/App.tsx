@@ -1,7 +1,11 @@
 import { useState } from "react";
+import { CitationsSidebar } from "./components/CitationsSidebar";
 import { ExplanationPopover } from "./components/ExplanationPopover";
+import { KeySettings } from "./components/KeySettings";
+import { MetricsBadge } from "./components/MetricsBadge";
 import { Reader } from "./components/Reader";
-import { useExplain } from "./hooks/useExplain";
+import { useExplain, type Anchor } from "./hooks/useExplain";
+import { hasKey, loadByok } from "./lib/byok";
 
 interface LoadedPaper {
   title: string;
@@ -11,6 +15,8 @@ interface LoadedPaper {
 export default function App() {
   const [draft, setDraft] = useState("");
   const [paper, setPaper] = useState<LoadedPaper | null>(null);
+  const [showSettings, setShowSettings] = useState(false);
+  const [keySet, setKeySet] = useState(hasKey());
   const { state, run, close } = useExplain(paper?.title);
 
   function startReading() {
@@ -20,9 +26,12 @@ export default function App() {
     setPaper({ title, body });
   }
 
-  function reset() {
-    setPaper(null);
-    close();
+  function onExplain(term: string, context: string, anchor: Anchor) {
+    if (!keySet) {
+      setShowSettings(true);
+      return;
+    }
+    void run(term, context, anchor);
   }
 
   return (
@@ -32,8 +41,18 @@ export default function App() {
           Researcho<span>Meter</span>
         </div>
         <div className="spacer" />
+        <MetricsBadge />
+        <button className="btn subtle" onClick={() => setShowSettings(true)}>
+          {keySet ? `Key · ${loadByok().provider}` : "Set API key"}
+        </button>
         {paper && (
-          <button className="btn subtle" onClick={reset}>
+          <button
+            className="btn subtle"
+            onClick={() => {
+              setPaper(null);
+              close();
+            }}
+          >
             New paper
           </button>
         )}
@@ -42,7 +61,7 @@ export default function App() {
       <main className="layout">
         <div className="reader-wrap">
           {paper ? (
-            <Reader title={paper.title} body={paper.body} onExplain={run} />
+            <Reader title={paper.title} body={paper.body} onExplain={onExplain} />
           ) : (
             <div className="reader empty-reader">
               <h1>Load a paper</h1>
@@ -59,9 +78,15 @@ export default function App() {
             </div>
           )}
         </div>
+
+        {paper && <CitationsSidebar body={paper.body} />}
       </main>
 
       <ExplanationPopover state={state} onClose={close} />
+
+      {showSettings && (
+        <KeySettings onClose={() => setShowSettings(false)} onSaved={() => setKeySet(hasKey())} />
+      )}
     </div>
   );
 }
