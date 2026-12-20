@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from functools import lru_cache
 
-from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -14,7 +13,9 @@ class Settings(BaseSettings):
     app_name: str = "ResearchoMeter"
     environment: str = "development"
     debug: bool = True
-    cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
+    # Comma-separated string (parsed below) — a plain str avoids pydantic-settings
+    # trying to JSON-decode a list env var, which rejects comma-separated values.
+    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     # Redis doubles as the cache and the Celery broker/backend.
     redis_url: str = "redis://localhost:6379/0"
@@ -36,12 +37,9 @@ class Settings(BaseSettings):
     explanation_max_tokens: int = 700
     summary_max_tokens: int = 900
 
-    @field_validator("cors_origins", mode="before")
-    @classmethod
-    def _split_origins(cls, v: object) -> object:
-        if isinstance(v, str):
-            return [o.strip() for o in v.split(",") if o.strip()]
-        return v
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
 
     @property
     def broker_url(self) -> str:
