@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
-from app.routers import explain, health, keys, metrics, papers
+from app.routers import citations, explain, health, keys, metrics, papers
 
 
 @asynccontextmanager
@@ -42,6 +42,7 @@ def create_app() -> FastAPI:
     app.include_router(health.router)
     app.include_router(papers.router)
     app.include_router(explain.router)
+    app.include_router(citations.router)
     app.include_router(keys.router)
     app.include_router(metrics.router)
     return app
