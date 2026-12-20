@@ -6,7 +6,7 @@ import { MetricsBadge } from "./components/MetricsBadge";
 import { Reader } from "./components/Reader";
 import { useExplain, type Anchor } from "./hooks/useExplain";
 import { enableDemo, hasKey, loadByok } from "./lib/byok";
-import { SAMPLE_PAPER } from "./lib/sample";
+import { POPULAR_PAPERS, type SamplePaper } from "./lib/papers";
 
 interface LoadedPaper {
   title: string;
@@ -35,11 +35,13 @@ export default function App() {
     void run(term, context, anchor);
   }
 
-  function loadDemo() {
-    enableDemo();
-    setKeySet(true);
-    const title = SAMPLE_PAPER.split("\n")[0].slice(0, 120);
-    setPaper({ title, body: SAMPLE_PAPER });
+  function loadPaper(p: SamplePaper) {
+    // No key yet? Start demo mode so a popular paper is instantly explorable.
+    if (!keySet) {
+      enableDemo();
+      setKeySet(true);
+    }
+    setPaper({ title: p.title, body: p.body });
   }
 
   return (
@@ -72,18 +74,33 @@ export default function App() {
             <Reader title={paper.title} body={paper.body} onExplain={onExplain} />
           ) : (
             <div className="reader empty-reader">
-              <h1>Load a paper</h1>
+              <h1>Start reading</h1>
+
+              <div className="paper-picker">
+                <div className="picker-label">Popular paper</div>
+                {POPULAR_PAPERS.map((p) => (
+                  <button key={p.id} className="paper-chip" onClick={() => loadPaper(p)}>
+                    <span className="chip-title">{p.title}</span>
+                    <span className="chip-meta">{p.authors}</span>
+                    <span className="chip-blurb">{p.blurb}</span>
+                  </button>
+                ))}
+                <p className="picker-hint">
+                  No API key? Opening a popular paper starts demo mode automatically.
+                </p>
+              </div>
+
+              <div className="picker-label" style={{ marginTop: 22 }}>
+                Or paste your own
+              </div>
               <textarea
                 placeholder="Paste the text of a paper here, then select any term to explain it…"
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
               />
-              <div style={{ marginTop: 14, display: "flex", gap: 10, alignItems: "center" }}>
+              <div style={{ marginTop: 14 }}>
                 <button className="btn" onClick={startReading} disabled={!draft.trim()}>
                   Start reading
-                </button>
-                <button className="btn ghost" onClick={loadDemo}>
-                  ▶ Try the demo (no key needed)
                 </button>
               </div>
             </div>

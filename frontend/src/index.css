@@ -95,6 +95,33 @@ button {
 }
 .empty-reader textarea:focus { outline: 2px solid var(--accent); border-style: solid; }
 
+/* --- Popular-paper picker --- */
+.picker-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.paper-picker { margin-bottom: 8px; }
+.paper-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.paper-chip:hover { border-color: var(--accent); background: rgba(20, 116, 111, 0.05); }
+.paper-chip .chip-title { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--ink); }
+.paper-chip .chip-meta { font-size: 12px; color: var(--muted); }
+.paper-chip .chip-blurb { font-size: 13px; color: #4b463d; margin-top: 4px; }
+.picker-hint { font-size: 12px; color: var(--muted); margin: 10px 2px 0; }
+
 /* --- Buttons / inputs --- */
 .btn {
   border: 1px solid var(--accent);
