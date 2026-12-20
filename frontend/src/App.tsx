@@ -5,7 +5,8 @@ import { KeySettings } from "./components/KeySettings";
 import { MetricsBadge } from "./components/MetricsBadge";
 import { Reader } from "./components/Reader";
 import { useExplain, type Anchor } from "./hooks/useExplain";
-import { hasKey, loadByok } from "./lib/byok";
+import { enableDemo, hasKey, loadByok } from "./lib/byok";
+import { SAMPLE_PAPER } from "./lib/sample";
 
 interface LoadedPaper {
   title: string;
@@ -32,6 +33,13 @@ export default function App() {
       return;
     }
     void run(term, context, anchor);
+  }
+
+  function loadDemo() {
+    enableDemo();
+    setKeySet(true);
+    const title = SAMPLE_PAPER.split("\n")[0].slice(0, 120);
+    setPaper({ title, body: SAMPLE_PAPER });
   }
 
   return (
@@ -70,9 +78,12 @@ export default function App() {
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
               />
-              <div style={{ marginTop: 14 }}>
+              <div style={{ marginTop: 14, display: "flex", gap: 10, alignItems: "center" }}>
                 <button className="btn" onClick={startReading} disabled={!draft.trim()}>
                   Start reading
+                </button>
+                <button className="btn ghost" onClick={loadDemo}>
+                  ▶ Try the demo (no key needed)
                 </button>
               </div>
             </div>

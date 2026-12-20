@@ -36,3 +36,12 @@ export function saveByok(config: ByokConfig): void {
 export function hasKey(): boolean {
   return loadByok().apiKey.trim().length > 0;
 }
+
+/** Enable the built-in simulated provider — no real API key required. */
+export function enableDemo(): void {
+  saveByok({ provider: "anthropic", apiKey: "demo", model: "demo-model" });
+}
+
+export function isDemo(): boolean {
+  return loadByok().apiKey.trim().toLowerCase() === "demo";
+}
